@@ -2,31 +2,25 @@ name: Build APK
 
 on:
   push:
-    branches:
-      - main
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v4
 
       - name: Unzip newest project zip
-        run: |
-          ZIP_FILE=$(ls SmartHome-v*.zip | sort -V | tail -n 1)
-          echo "Building from: $ZIP_FILE"
-          unzip -qo "$ZIP_FILE"
+        run: unzip -qo "$(ls SmartHome-v*.zip | sort -V | tail -n 1)"
 
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: 17
 
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: 8.9
 
       - name: Build debug APK
         working-directory: SmartHome
@@ -36,5 +30,3 @@ jobs:
         with:
           name: SmartHome-apk
           path: SmartHome/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
-          retention-days: 14
