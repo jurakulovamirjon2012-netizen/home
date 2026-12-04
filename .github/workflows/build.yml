@@ -1,32 +1,29 @@
 name: Build APK
-
 on:
   push:
   workflow_dispatch:
-
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
-
-      - name: Unzip newest project zip
-        run: unzip -qo "$(ls SmartHome-v*.zip | sort -V | tail -n 1)"
-
+      - name: Extract project ZIP
+        run: |
+          ZIP="$(find . -maxdepth 1 -name '*.zip' -type f | head -n 1)"
+          unzip -qo "$ZIP"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
-
+          java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 8.9
-
-      - name: Build debug APK
+          gradle-version: '8.9'
+      - name: Build APK
         working-directory: SmartHome
         run: gradle assembleDebug --stacktrace
-
       - uses: actions/upload-artifact@v4
         with:
-          name: SmartHome-apk
+          name: SmartHome-APK
           path: SmartHome/app/build/outputs/apk/debug/app-debug.apk
