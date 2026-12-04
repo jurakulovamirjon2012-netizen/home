@@ -6,13 +6,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
-      - name: Extract project ZIP
-        run: |
-          ZIP="$(find . -maxdepth 1 -iname '*.zip' -type f -print -quit)"
-          if [ -z "$ZIP" ]; then echo "ZIP not found"; exit 1; fi
-          unzip -qo "$ZIP"
+      - name: Extract fixed project
+        run: unzip -qo SmartHome-v7-fixed.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
