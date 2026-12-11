@@ -24,8 +24,8 @@ import kotlin.coroutines.resume
  *   presence/{number}            {online, at}                     green dot in the phonebook
  *   inbox/{calleeNumber}         {callId, from, at}               "your phone is ringing" pointer (one at a time = busy detection)
  *   calls/{callId}               {from, to, fromName, state, createdAt, offer{type,sdp}, answer{type,sdp}, endedBy}
- *   calls/{callId}/ice/caller/*  {c, m, i}                        caller ICE candidates (trickle)
- *   calls/{callId}/ice/callee/*  {c, m, i}                        callee ICE candidates
+ *   calls/{callId}/ice/caller/{key}{c, m, i}                        caller ICE candidates (trickle)
+ *   calls/{callId}/ice/callee/{key}{c, m, i}                        callee ICE candidates
  *
  * state: ringing -> accepted -> ended | declined | busy | missed
  */

@@ -51,6 +51,7 @@ object IceTester {
                         c.sdp.contains(" typ relay") -> relay++
                         c.sdp.contains(" typ srflx") -> srflx++
                         c.sdp.contains(" typ host") -> host++
+                        else -> Unit
                     }
                 }
             }
