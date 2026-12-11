@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Everything the internet-call engine needs. Merged automatically into both apps.
+  No telephony permissions: calls are WebRTC over Wi-Fi or SIM mobile data, not carrier calls.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- Bluetooth headsets for call audio (Android 12+ runtime permission; older versions use the legacy one). -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- Notifications: runtime permission on Android 13+, ignored below. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Ringing screen over the lock screen (Android 14+ the user can revoke it in settings). -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- Foreground services: base permission (API 28+) and the typed ones (API 34+). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+
+    <uses-feature android:name="android.hardware.microphone" android:required="false" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
+
+    <application>
+
+        <activity
+            android:name="com.amirjon.callcore.ui.IncomingCallActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:showWhenLocked="true"
+            android:taskAffinity="com.amirjon.callcore.call"
+            android:theme="@style/Theme.CallCore.Call"
+            android:turnScreenOn="true" />
+
+        <activity
+            android:name="com.amirjon.callcore.ui.CallActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:showWhenLocked="true"
+            android:taskAffinity="com.amirjon.callcore.call"
+            android:theme="@style/Theme.CallCore.Call"
+            android:turnScreenOn="true"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name="com.amirjon.callcore.ui.CallNetworkSettingsActivity"
+            android:exported="false"
+            android:label="Call network"
+            android:theme="@style/Theme.CallCore"
+            android:windowSoftInputMode="adjustResize" />
+
+        <service
+            android:name="com.amirjon.callcore.CallService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+        <service
+            android:name="com.amirjon.callcore.SignalingListenerService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the WebRTC call signaling connection open so incoming internet voice calls can ring" />
+        </service>
+
+        <receiver
+            android:name="com.amirjon.callcore.CallActionReceiver"
+            android:exported="false" />
+
+        <receiver
+            android:name="com.amirjon.callcore.CallBootReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

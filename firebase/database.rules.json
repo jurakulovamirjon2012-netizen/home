@@ -1,0 +1,35 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "ids": {
+      "$id": {
+        ".read": "auth != null",
+        ".write": "auth != null && $id.matches(/^[1-9][0-9]{5,7}$/) && (!data.exists() || data.child('uid').val() === auth.uid) && newData.child('uid').val() === auth.uid",
+        ".validate": "newData.hasChildren(['uid', 'role', 'createdAt'])"
+      }
+    },
+
+    "presence": {
+      "$id": {
+        ".read": "auth != null",
+        ".write": "auth != null && root.child('ids/' + $id + '/uid').val() === auth.uid"
+      }
+    },
+
+    "inbox": {
+      "$to": {
+        ".read": "auth != null",
+        ".write": "auth != null && (root.child('ids/' + $to + '/uid').val() === auth.uid || (newData.exists() && root.child('ids/' + newData.child('from').val() + '/uid').val() === auth.uid) || (!newData.exists() && root.child('ids/' + data.child('from').val() + '/uid').val() === auth.uid))"
+      }
+    },
+
+    "calls": {
+      "$callId": {
+        ".read": "auth != null && (root.child('ids/' + data.child('from').val() + '/uid').val() === auth.uid || root.child('ids/' + data.child('to').val() + '/uid').val() === auth.uid)",
+        ".write": "auth != null && ((!data.exists() && root.child('ids/' + newData.child('from').val() + '/uid').val() === auth.uid) || (data.exists() && (root.child('ids/' + data.child('from').val() + '/uid').val() === auth.uid || root.child('ids/' + data.child('to').val() + '/uid').val() === auth.uid)))"
+      }
+    }
+  }
+}

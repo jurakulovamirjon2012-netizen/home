@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/bg_app" android:orientation="vertical" android:padding="16dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <ImageButton android:id="@+id/btnBack" android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/bg_chip" android:contentDescription="Back" android:padding="10dp" android:src="@drawable/ic_back" app:tint="@color/text_primary" />
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:fontFamily="sans-serif-medium" android:text="Memory" android:textColor="@color/text_primary" android:textSize="20sp" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnWipe" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Delete all" />
+    </LinearLayout>
+    <TextView android:id="@+id/tvBuiltIn" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:background="@drawable/bg_card" android:padding="14dp" android:textColor="@color/text_secondary" android:textSize="13sp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:gravity="center_vertical">
+        <EditText android:id="@+id/etFact" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:background="@drawable/bg_input" android:hint="Add something to remember" android:imeOptions="actionDone" android:inputType="textCapSentences" android:maxLength="220" android:minHeight="44dp" android:paddingHorizontal="14dp" android:singleLine="true" android:textColor="@color/text_primary" android:textColorHint="@color/text_secondary" android:textSize="15sp" />
+        <ImageButton android:id="@+id/btnAddFact" android:layout_width="44dp" android:layout_height="44dp" android:layout_marginStart="8dp" android:background="@drawable/bg_chip" android:contentDescription="Add" android:padding="11dp" android:src="@drawable/ic_add" app:tint="@color/accent_cyan" />
+    </LinearLayout>
+    <TextView android:id="@+id/tvEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="32dp" android:gravity="center" android:text="Nothing saved yet. Tell Ultron: &quot;Remember that...&quot;" android:textColor="@color/text_secondary" android:visibility="gone" />
+    <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvMemory" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="12dp" />
+</LinearLayout>

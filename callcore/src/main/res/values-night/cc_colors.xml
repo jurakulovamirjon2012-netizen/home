@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cc_brand">#9AA8FF</color>
+    <color name="cc_card">#FF1E2350</color>
+    <bool name="cc_light_bars">false</bool>
+</resources>

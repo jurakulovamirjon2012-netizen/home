@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/cc_bg_call"
+    android:fitsSystemWindows="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp">
+
+    <TextView
+        android:id="@+id/tvRoute"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:background="@drawable/cc_bg_chip_glass"
+        android:drawablePadding="6dp"
+        android:gravity="center_vertical"
+        android:paddingStart="12dp"
+        android:paddingTop="5dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="5dp"
+        android:text="End-to-end encrypted · WebRTC"
+        android:textColor="@color/cc_on_dark"
+        android:textSize="12sp" />
+
+    <FrameLayout
+        android:id="@+id/avatarBox"
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_marginTop="12dp">
+
+        <com.amirjon.callcore.ui.PulseRingsView
+            android:id="@+id/rings"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tvAvatar"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center"
+            android:background="@drawable/cc_bg_avatar"
+            android:elevation="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:textColor="@color/cc_on_dark"
+            android:textSize="38sp" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/tvName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:maxLines="1"
+        android:textColor="@color/cc_on_dark"
+        android:textSize="28sp" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:fontFeatureSettings="tnum"
+        android:textColor="@color/cc_on_dark_muted"
+        android:textSize="16sp" />
+
+    <!-- Command console: what was sent / received over the RTCDataChannel -->
+    <LinearLayout
+        android:id="@+id/console"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="18dp"
+        android:layout_weight="1"
+        android:background="@drawable/cc_bg_sheet"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.08"
+            android:text="COMMANDS"
+            android:textColor="@color/cc_accent"
+            android:textSize="11sp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvLog"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:overScrollMode="never" />
+
+        <TextView
+            android:id="@+id/tvLogEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Type or say a command, e.g. &quot;light on&quot;, &quot;battery&quot; or &quot;say dinner is ready&quot;."
+            android:textColor="@color/cc_on_dark_muted"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center_vertical">
+
+            <EditText
+                android:id="@+id/etCommand"
+                android:layout_width="0dp"
+                android:layout_height="46dp"
+                android:layout_weight="1"
+                android:background="@drawable/cc_bg_input_glass"
+                android:hint="Send a command…"
+                android:imeOptions="actionSend"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="@color/cc_on_dark"
+                android:textColorHint="@color/cc_on_dark_muted"
+                android:textSize="15sp" />
+
+            <ImageButton
+                android:id="@+id/btnSend"
+                android:layout_width="46dp"
+                android:layout_height="46dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/cc_bg_avatar"
+                android:contentDescription="Send command"
+                android:padding="12dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/cc_ic_send" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/btnMute"
+                style="@style/CallCore.RoundButton"
+                android:contentDescription="Mute"
+                android:src="@drawable/cc_ic_mic_off" />
+
+            <TextView
+                style="@style/CallCore.RoundLabel"
+                android:text="Mute" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/btnSpeaker"
+                style="@style/CallCore.RoundButton"
+                android:contentDescription="Speaker"
+                android:src="@drawable/cc_ic_speaker" />
+
+            <TextView
+                style="@style/CallCore.RoundLabel"
+                android:text="Speaker" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <ImageButton
+                android:id="@+id/btnConsole"
+                style="@style/CallCore.RoundButton"
+                android:contentDescription="Commands"
+                android:src="@drawable/cc_ic_terminal" />
+
+            <TextView
+                style="@style/CallCore.RoundLabel"
+                android:text="Commands" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnHangup"
+        android:layout_width="76dp"
+        android:layout_height="76dp"
+        android:layout_marginTop="22dp"
+        android:layout_marginBottom="28dp"
+        android:background="@drawable/cc_bg_round_red"
+        android:contentDescription="Hang up"
+        android:elevation="6dp"
+        android:padding="20dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/cc_ic_call_end" />
+</LinearLayout>

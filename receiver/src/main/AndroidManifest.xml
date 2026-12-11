@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Receiver App. Calling permissions/services/activities come from the :callcore library manifest
+  (RECORD_AUDIO, FOREGROUND_SERVICE_MICROPHONE / SPECIAL_USE, POST_NOTIFICATIONS, USE_FULL_SCREEN_INTENT,
+  RECEIVE_BOOT_COMPLETED, ...). No telephony permissions: no carrier calls, no contacts.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:name=".ReceiverApp"
+        android:allowBackup="false"
+        android:icon="@drawable/ic_receiver_icon"
+        android:roundIcon="@drawable/ic_receiver_icon"
+        android:label="SmartHome Receiver"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.CallCore">
+
+        <activity
+            android:name=".ReceiverHomeActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

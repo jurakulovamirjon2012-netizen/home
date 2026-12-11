@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="cc_accent">#4FD8FF</color>
+    <color name="cc_accent_violet">#B794FF</color>
+    <color name="cc_green">#12B886</color>
+    <color name="cc_red">#E0244A</color>
+    <color name="cc_on_dark">#FFFFFF</color>
+    <color name="cc_on_dark_muted">#B3C3CBF0</color>
+    <color name="cc_ring">#4FD8FF</color>
+    <color name="cc_brand">#4B5BD6</color>
+    <color name="cc_card">#FFF1F2FB</color>
+    <bool name="cc_light_bars">true</bool>
+</resources>

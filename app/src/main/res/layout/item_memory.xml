@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:background="@drawable/bg_card" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+    <TextView android:id="@+id/tvFact" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="@color/text_primary" android:textSize="15sp" />
+    <ImageButton android:id="@+id/btnDelete" android:layout_width="40dp" android:layout_height="40dp" android:background="@null" android:contentDescription="Delete" android:src="@drawable/ic_delete" android:tint="#94A3B8" />
+</LinearLayout>

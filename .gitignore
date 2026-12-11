@@ -1,0 +1,7 @@
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+# Firebase config is injected by CI from the GOOGLE_SERVICES_JSON secret; never commit it.
+google-services.json

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Full-screen call screens: always dark, premium gradient. -->
+    <style name="Theme.CallCore.Call" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/cc_accent</item>
+        <item name="colorSecondary">@color/cc_accent_violet</item>
+        <item name="android:windowBackground">@drawable/cc_bg_call</item>
+        <item name="android:statusBarColor">#1A1F5C</item>
+        <item name="android:navigationBarColor">#07081C</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Settings / lists: follows the system light or dark mode. -->
+    <style name="Theme.CallCore" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/cc_brand</item>
+        <item name="colorSecondary">@color/cc_accent_violet</item>
+        <item name="colorTertiary">@color/cc_accent</item>
+        <item name="android:statusBarColor">?attr/colorSurface</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+        <item name="android:windowLightStatusBar">@bool/cc_light_bars</item>
+    </style>
+
+    <style name="CallCore.RoundButton" parent="">
+        <item name="android:layout_width">64dp</item>
+        <item name="android:layout_height">64dp</item>
+        <item name="android:padding">18dp</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:background">@drawable/cc_bg_round_glass</item>
+        <item name="tint">@color/cc_round_tint</item>
+    </style>
+
+    <style name="CallCore.RoundLabel" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:textColor">@color/cc_on_dark_muted</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="CallCore.Section" parent="">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">22dp</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+</resources>

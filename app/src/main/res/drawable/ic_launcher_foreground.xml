@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- roof -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,27 L23,53 L85,53 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineJoin="round" />
+    <!-- body -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M31,52 H77 V82 H31 Z" />
+    <!-- door -->
+    <path
+        android:fillColor="#2B7BFF"
+        android:pathData="M47,64 H61 V82 H47 Z" />
+</vector>
