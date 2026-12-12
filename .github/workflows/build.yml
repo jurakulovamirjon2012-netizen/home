@@ -89,4 +89,3 @@ jobs:
           name: test-reports
           path: ${{ steps.proj.outputs.dir }}/**/build/reports/tests/
           if-no-files-found: ignore
-Q
