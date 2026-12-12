@@ -1,29 +1,92 @@
-name: Build APK
+name: Build APKs (Main + Receiver)
 on:
   push:
   workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - name: Unzip project
+
+      # Works with plain files in the repo, or with the project uploaded as a zip.
+      - name: Locate project
+        id: proj
         run: |
-          unzip -o *.zip
-          cd SmartHome-v8
-          ls
-      - name: Build APK
+          if [ -f settings.gradle.kts ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+          else
+            unzip -o -q *.zip
+            d=$(dirname "$(find . -maxdepth 3 -name settings.gradle.kts | head -1)")
+            echo "dir=$d" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Secret GOOGLE_SERVICES_JSON = base64 of google-services.json (base64 -w0 google-services.json)
+      # The file must contain BOTH apps: com.amirjon.smarthome and com.amirjon.smarthome.receiver.
+      - name: Firebase config from secret
+        working-directory: ${{ steps.proj.outputs.dir }}
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
         run: |
-          cd SmartHome-v8
-          gradle assembleDebug --stacktrace
-      - uses: actions/upload-artifact@v4
+          if [ -n "$GOOGLE_SERVICES_JSON" ]; then
+            echo "$GOOGLE_SERVICES_JSON" | base64 -d > app/google-services.json
+            cp app/google-services.json receiver/google-services.json
+            echo "google-services.json written for app and receiver"
+          else
+            echo "::warning::GOOGLE_SERVICES_JSON secret not set - building without Firebase (calls disabled)"
+          fi
+
+      # Both APKs in one go. Retried once because Maven Central sometimes answers 429 (Too Many Requests).
+      - name: Build Main + Receiver debug APKs
+        working-directory: ${{ steps.proj.outputs.dir }}
+        run: |
+          gradle :app:assembleDebug :receiver:assembleDebug --stacktrace || {
+            echo "::warning::first attempt failed, retrying after 60 s"
+            sleep 60
+            gradle :app:assembleDebug :receiver:assembleDebug --stacktrace
+          }
+
+      # Artifact 1: Main App
+      - name: Upload Main App APK
+        uses: actions/upload-artifact@v4
         with:
-          name: SmartHome-apk
-          path: SmartHome-v8/app/build/outputs/apk/debug/app-debug.apk
+          name: SmartHome-Main-App
+          path: ${{ steps.proj.outputs.dir }}/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+      # Artifact 2: Receiver App
+      - name: Upload Receiver App APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmartHome-Receiver-App
+          path: ${{ steps.proj.outputs.dir }}/receiver/build/outputs/apk/debug/receiver-debug.apk
+          if-no-files-found: error
+
+      # Tests run after the APKs are saved, so a failing test never costs you the APKs.
+      - name: Unit tests
+        continue-on-error: true
+        working-directory: ${{ steps.proj.outputs.dir }}
+        run: gradle :callcore:testDebugUnitTest :app:testDebugUnitTest :receiver:testDebugUnitTest --stacktrace
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: ${{ steps.proj.outputs.dir }}/**/build/reports/tests/
+          if-no-files-found: ignore
+Q
